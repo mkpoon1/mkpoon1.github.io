@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html>
+  <style>
+    #container {
+      width: 400px;
+      height: 400px;
+      position: relative;
+      background: yellow;
+    }
+
+    #animate {
+      width: 50px;
+      height: 50px;
+      position: absolute;
+      background-color: red;
+    }
+  </style>
+  <body>
+
+    <p><button onclick="myMove()">Start</button></p>
+    <p><button onclick="Pause()">Pause</button> </p>
+    <p><button onclick="Reset()">Reset</button></p>
+    <br>
+    <label> Bounce Height:
+      <input type="range" id="heightSlider" min="10" max="100" value="25">
+    </label>
+    <br>
+    <div id="container">
+      <div id="animate"></div>
+    </div>
+
+    <script>
+      let animationId;
+
+      function myMove() {
+        const elem = document.getElementById("animate");
+        const centerX = 175;
+        const centerY = 175;
+        const bottomY = 350;
+        const bounceHeight = Number(document.getElementById("heightSlider").value);
+        const bounceDuration = 3000;
+        const bounceCount = 3;
+        let phase = "toCenter";
+        let x = 0;
+        let y = 0;
+        let bounceStart;
+        let lastTime = performance.now();
+
+        cancelAnimationFrame(animationId);
+        elem.style.backgroundColor = "red"
+
+        function frame(currentTime) {
+          const elapsed = currentTime - lastTime;
+          lastTime = currentTime;
+          if (phase === "toCenter") {
+            x += 2;
+            y += 2;
+            if (x >= centerX) {
+              x = centerX;
+              y = centerY;
+              phase = "bounce";
+              bounceStart = currentTime;
+            }
+          } else if (phase === "bounce") {
+            const progress = (currentTime - bounceStart) / bounceDuration;
+            const bounceProgress = Math.min(progress, 1);
+            const totalAngle = bounceProgress * bounceCount * Math.PI;
+            x = centerX;
+            y = centerY - Math.abs(Math.sin(totalAngle)) * bounceHeight;
+            if (progress >= 1) {
+              x = centerX;
+              y = centerY;
+              phase = "toLeftBottom";
+            }
+          } else if (phase === "toLeftBottom") {
+            x -= 2;
+            y += 2;
+            if (x <= 0 || y >= bottomY) {
+              x = 0;
+              y = bottomY;
+              phase = "done";
+              elem.style.backgroundColor = "blue";
+            }
+          }
+          elem.style.top = y + "px";
+          elem.style.left = x + "px";
+          if (phase != "done") {
+            animationId = requestAnimationFrame(frame);
+          }
+        }
+        animationId = requestAnimationFrame(frame);
+      }
+
+      function Pause() {
+        cancelAnimationFrame(animationId);
+      }
+
+      function Reset() {
+        cancelAnimationFrame(animationId);
+        const elem = document.getElementById("animate");
+        elem.style.top = "0px";
+        elem.style.left = "0px";
+        elem.style.backgroundColor = "red";
+      }
+    </script>
+
+  </body>
+</html>
+
