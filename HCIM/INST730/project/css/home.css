@@ -1,0 +1,135 @@
+:root {
+  --red: #C8102E;
+  --black: #2C2A29;    
+  --yellow: #FFCD00;
+  --gray: #95a0a9;
+  --teal: #007698;
+
+  --light-gray: #f5f3f4;
+  --white: white;
+
+  --line: #DAD6D4;
+  --gold-tint: #F6E3A0;
+  --teal-tint: #CFE3EA;
+  --plum: #49182d;
+
+  --font: "Gotham", Aptos, Calibri, Arial, Helvetica, sans-serif;
+
+}
+  * { box-sizing: border-box; }
+
+
+  body{
+    margin: 0;
+    min-height: 100vh;
+    background: var(--light-gray);
+    color: var(--black);
+    font-family: var(--font);
+    padding: 48px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
+  }
+
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+header p{
+  margin: 0;
+  font-size: 17px;
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: 40px;
+}
+h1::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 4px;
+  margin: 12px auto 0;
+  background-color: var(--yellow);
+}
+
+
+/* Cards (School and Administration) layout */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  justify-content: center;
+}
+
+/* Cards decorative styling */
+.card {
+  text-decoration: none;
+  width: 300px;
+  height: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;  
+  gap: 14px;
+  padding: 44px 30px 30px;
+  text-align: center;
+  background-color: var(--white);
+  border: 1px solid var(--red);
+  border-bottom: 6px solid var(--red);
+  border-radius: 150px 150px 6px 6px; /* decorative arch card */
+}
+.icon {
+  width: 76px; 
+  height: 76px; 
+  border-radius: 50%; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon--gold {
+  background-color: var(--gold-tint);
+}
+.icon--teal {
+  background-color: var(--teal-tint);
+}
+.icon img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.card h2 {
+  margin: 10px 0 0;
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: 26px;
+}
+.card p {
+  margin: 0;
+  max-width: 210px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.link {
+  margin-top: auto;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.4mm;
+  color: var(--red);
+}
+
+.card:hover h2 {
+  text-decoration: underline;
+}
+
+.card:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 4px;
+}

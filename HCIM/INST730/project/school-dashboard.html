@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Dashboard</title>
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/school-dashboard.css">
+</head>
+<body>
+  <header>
+    <h1>School Selection</h1>
+  </header>
+  <a class="nav-back" href="index.html"> &larr; Back to Portal </a>
+  <div class="request-type" aria-label="Current Section: School Access">
+    <img src="images/graduation-hat.png" alt="Graduation Cap">
+    <span>Schools</span>
+  </div>
+
+  <main>
+    <div class="school-selection">
+      <p class="instructions"> Select a school. <br> Data Stewards will be notified of your request if access is requested.</p>
+      <section id="schoolList" class="menu-list" aria-label="List of Schools">
+        <p class ="loading-message">Loading schools...</p>
+      </section>
+    </div>
+
+    <section id="dataSteward" class="data-steward" aria-label="Data Steward Information">
+      <h2>Data Steward</h2>
+    </section>
+  </main>
+
+  <nav class="navbar" aria-label="User options">
+    <a class="nav-item" href="school-access.html">
+      <img src="images/key-nava.png" alt="Key Icon for Access Request">
+      <span> Report Access Request </span>
+    </a>
+    <a class="nav-item" href="school-users.html">
+      <img src="images/users-nava.png" alt="People Icon for Permissions">
+      <span> User Group Permissions </span>
+    </a>
+    <a class="nav-item" href="school-admin.html">
+      <img src="images/lock-nava.png" alt ="Lock Icon for Admin Settings">
+      <span> Group Administration</span>
+    </a>
+  </nav>
+
+  <script src="js/schoolSelection.js"> </script>
+</body>
+</html>

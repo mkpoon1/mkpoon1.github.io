@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report Access Request</title>
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/report-access.css">
+</head>
+<body class ="access-page">
+    <header>
+        <h1>Report Access Request</h1>
+    </header>
+    <a class="nav-back" href="school-dashboard.html"> &larr; Back to School Dashboard </a>
+    <div class="top-bar">
+        <div class="request-type">
+            <img id="schoolImage" class="school-image" src="" alt="" hidden>
+            <span id="schoolName">Loading school....</span>
+        </div>
+        
+        <nav class="navbar" aria-label="User options">
+            <a class="nav-item" href="school-access.html" aria-current="page">
+                <img src="images/key-navi.png" alt="Key Icon for Access Request">
+                <span> Report Access Request </span>
+            </a>
+            <a class="nav-item" href="school-users.html">
+                <img src="images/users-navi.png" alt="People Icon for Permissions">
+                <span> User Group Permissions </span>
+            </a>
+            <a class="nav-item" href="school-admin.html">
+                <img src="images/lock-navi.png" alt ="Lock Icon for Admin Settings">
+                <span> Group Administration</span>
+            </a>
+        </nav>
+        </div>
+    
+    <main class ="access-layout"> 
+        <form id="accessForm" class="card request-form">
+            <div class="field">
+                <label for="requesterName">Name</label>
+                <input id="requesterName" type="text" placeholder="Last, First" autocomplete="name"
+               required pattern="[^,]+,\s*[^,]+" title="Enter your name as: Last, First">
+            </div>
+            <div class="field">
+        <label for="requesterEmail">Email Address</label>
+        <input id="requesterEmail" type="email" placeholder="name@school.edu" autocomplete="email" required>
+      </div>
+
+      <div class="field">
+        <label for="userGroups">User Group</label>
+        <div class="userGroup-row">
+          <select id="userGroups">
+            <option value="">Loading user groups...</option>
+          </select>
+          <button id="addGroup" class="add-group-button" type="button">Add group</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <p id="selectedGroupsLabel" class="field-label">Groups in this request</p>
+        <ul id="selectedGroups" class="selected-groups" aria-labelledby="selectedGroupsLabel" aria-live="polite">
+          <li class="empty">No groups added yet.</li>
+        </ul>
+      </div>
+
+      <p id="formStatus" class="form-status" role="status"></p>
+      <button class="submit-button" type="submit">Submit</button>
+    </form>
+
+    <section class="card reports-panel" aria-labelledby="reportsHeading">
+      <h2 id="reportsHeading">Reports Available</h2>
+      <ul id="reportList" class="report-list" aria-live="polite">
+        <li class="report-empty">Select a user group to see its reports.</li>
+      </ul>
+      <p class="reports-note">Access to a user group includes every report listed.</p>
+    </section>
+
+    </main>
+
+  <script src="js/schoolAccess.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Group Permissions</title>
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/school-users.css">
+</head>
+<body class="access-page">
+  <header>
+    <h1>User Group Permissions</h1>
+  </header>
+  <a class="nav-back" href="school-dashboard.html"> &larr; Back to School Dashboard </a>
+  <div class="top-bar">
+      <div class="request-type">
+          <img id="schoolImage" class="school-image" src="" alt="" hidden>
+          <span id="schoolName">Loading school....</span>
+      </div>
+        
+      <nav class="navbar" aria-label="User options">
+        <a class="nav-item" href="school-access.html">
+          <img src="images/key-navi.png" alt="Key Icon for Access Request">
+          <span> Report Access Request </span>
+        </a>
+        <a class="nav-item" href="school-users.html"  aria-current="page">
+          <img src="images/users-navi.png" alt="People Icon for Permissions">
+          <span> User Group Permissions </span>
+        </a>
+        <a class="nav-item" href="school-admin.html">
+          <img src="images/lock-navi.png" alt ="Lock Icon for Admin Settings">
+          <span> Group Administration</span>
+        </a>
+      </nav>
+    </div>
+    
+    <main class ="access-layout"> 
+      <section class="card review-panel" aria-labelledby="reviewHeading">
+        <h2 id="reviewHeading"> Review Permissions</h2>
+
+        <fieldset class="review-by">
+          <legend>Review permissions by:</legend>
+          <label class="choice">
+            <input type="radio" name="reviewBy" value="report" checked>
+            <span>Report</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="reviewBy" value="group">
+           <span>User Group</span>
+          </label>
+        </fieldset>
+
+        <div class="field" id="reportField">
+          <label for="reportSelect">Common Report</label>
+          <select id="reportSelect">
+            <option value="">Loading reports...</option>
+          </select>
+        </div>
+
+        <div class="field" id="groupField" hidden>
+          <label for="groupSelect">User Group</label>
+          <select id="groupSelect">
+            <option value="">Loading user groups...</option>
+          </select>
+        </div>
+
+        <p id="pageStatus" class="form-status" role="status"></p>
+      </section>
+
+      <section class="card results-panel" aria-labelledby="resultsHeading">
+        <h2 id="resultsHeading">User Groups</h2>
+        <ul id="resultList" class="report-list" aria-live="polite">
+          <li class="report-empty">Select a report to see which user groups can view it.</li>
+        </ul>
+      </section>
+    </main>
+
+    <script src="js/schoolUsers.js"></script>
+  </body>
+  </html>
+  

@@ -1,0 +1,248 @@
+:root {
+  --red: #C8102E;
+  --black: #2C2A29;    
+  --yellow: #FFCD00;
+  --gray: #95a0a9;
+  --teal: #007698;
+
+  --light-gray: #f5f3f4;
+  --white: white;
+
+  --line: #DAD6D4;
+  --gold-tint: #F6E3A0;
+  --teal-tint: #CFE3EA;
+  --plum: #49182d;
+
+  --font: "Gotham", Aptos, Calibri, Arial, Helvetica, sans-serif;
+
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: var(--font);
+  margin: 0;
+  background-color: var(--light-gray);
+  color: var(--black);
+}
+
+header{
+  background-color: var(--white);
+  color: var(--black);
+  padding: 10px 24px;
+  text-align: left;
+  border-bottom: 1px solid var(--yellow);
+}
+
+h1{
+  font-weight: 400;
+}
+/* -- Breadcrumbs -- */
+.nav-back {
+  display: inline-block;
+  text-decoration: none;
+  color: var(--teal);
+  font-size: 0.9rem;
+  margin: 16px 24px 0;
+}
+.nav-back:hover {
+  text-decoration: underline;
+}
+
+.nav-back:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+/* -- Current Selection/Location -- */
+.request-type{
+  display: flex;
+  flex-direction: column;
+  width: fit-content;
+  align-items: center;
+  text-align: center; 
+  gap: 5px;
+  margin: 8px 24px 0;
+  font-size: 1.25rem;
+}
+
+.request-type img{
+  width: 72px;
+  height: 72px;
+  padding: 10px;
+  background-color: var(--gold-tint);
+  border-radius: 50%;
+  object-fit: contain;
+}
+
+.request-type img.school-image {
+  padding: 0;
+  background: var(--white);
+  border: 1px solid var(--line);
+  object-fit: cover;
+}
+
+
+/* -- User Navigation to different actions -- */
+.navbar{
+  position: static;
+  margin: 30px auto 20px;
+
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  width: min(75%, 450px); 
+  padding: 10px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-bottom: 4px solid var(--red);
+  border-radius: 12px;
+}
+
+.nav-item{
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  justify-content: center;
+
+  padding: 12px 8px 9px;
+  text-decoration: none;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--black);
+
+  
+  border-bottom: 3px solid transparent;
+  transition: border-bottom 0.2s;
+
+}
+
+.nav-item img {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 50%;
+  background: var(--black);
+  border: 3px solid var(--black);
+}
+
+.nav-item:hover{
+  border-bottom: 3px solid var(--yellow);
+}
+
+.nav-item[aria-current="page"]{
+  border-bottom-color: var(--red);
+}
+
+.nav-item:focus-visible{
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+/* -- shared on pages in navigation bar -- */
+.top-bar{
+  display:flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 8px 24px 0;
+}
+
+.top-bar .request-type {
+  margin: 0;
+}
+
+.top-bar .navbar {
+  margin: 0;
+  width: min(100%, 560px);
+
+}
+
+/* -- layout for background cards for each section on page -- */
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-bottom: 6px solid var(--red);
+  border-radius: 6px;
+}
+
+.request-form,
+.reports-panel { min-width: 0; }
+
+.card h2 {
+  margin: 0 0 24px;
+  color: var(--red);
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+/* -- form fields -- */
+.field { margin-bottom: 28px; }
+
+.field label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--white);
+  color: var(--black);
+  font: inherit;
+  border: 1px solid #8F8A86;
+  border-radius: 6px;
+}
+
+.field input::placeholder { color: var(--charcoal); }
+
+.field input:focus-visible,
+.field select:focus-visible,
+.submit-button:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.report-list { list-style: none; margin: 0; padding: 0; }
+.report-list li { padding: 16px 4px; border-bottom: 1px solid var(--line); }
+.report-list li:last-child { border-bottom: none; }
+.report-list .report-empty { color: var(--charcoal); }
+
+/* --Begin-- Access request page layout: header, school block, nav bar and panels share one left and right edge */
+.access-page { --gutter: max(24px, calc((100% - 1200px) / 2)); }
+
+.access-page header { padding: 14px var(--gutter); }
+
+.access-page .nav-back {
+  display: block;
+  width: fit-content;
+  margin: 24px var(--gutter) 0;
+}
+
+.access-page .top-bar { margin: 16px var(--gutter) 0; }
+
+.access-page .request-type { font-size: 1.25rem; }
+.access-page .request-type img { width: 72px; height: 72px; }
+
+.access-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+  max-width: none;
+  margin: 0 var(--gutter);
+  padding: 48px 0 80px;
+}
+
+.access-layout .card { padding: 36px 40px 32px; }
+/* --End-- Access request page layout */
+
+@media (max-width: 850px) {
+  .access-layout { grid-template-columns: 1fr; gap: 32px; padding-top: 32px; }
+  .access-layout .card { padding: 28px 24px; }
+}
