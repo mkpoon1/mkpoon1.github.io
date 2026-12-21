@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>CLSC Lunar New Year Tickets</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main>
+      <div class="banner" id="banner"><img src="2027 CNY banner.jpg" alt="Banner with 2027 CLSC Chinese New Year, CLSC logo, and a image of a sheep"></div>
+      <div class="card hd" style="border-radius:0 0 10px 10px">
+        <h1>Celebrate with CLSC as we bring in the Year of the Goat!</h1>
+        <p><b>Location:</b> Burleigh Manor Middle School (Cafeteria)<br><b>Date:</b> January 31, 2027 (Sunday)</p>
+        <p class="mut"><i>Tickets are first come, first served. No walk-ins; no tickets sold at the door. Tickets are emailed as a QR code by January 25, 2027. <b>Payments due January 15, 2027.</b></i></p>
+        <p class="mut"><span class="req"></span>Indicates required question</p>
+      </div>
+      <div class="card">
+        <h2>Agenda</h2>
+        <table>
+          <tr>
+            <td>11:30am – 12:50pm</td>
+            <td><b>Activities &amp; Performance</b></td>
+          </tr>
+          <tr>
+            <td>1:00pm – 3:15pm</td>
+            <td><b>Luncheon &amp; Bingo</b> (Cafeteria)<br>🍽 <a id="menu">Luncheon menu link coming soon</a></td>
+          </tr>
+          <tr>
+            <td>2:00pm – 2:30pm</td>
+            <td><b>Lion Dance Performance</b><br><span class="mut">Performed by the U.S. Jow Ga Martial Arts School</span></td>
+          </tr>
+        </table>
+      </div>
+      <div class="steps" id="steps"></div>
+
+      <form id="f" onsubmit="return false" novalidate>
+        <section class="pg on card" id="p0">
+          <h2>Page 1 of 4 · Family information</h2>
+          <div class="mut f">Contact details for your family.</div>
+          <div class="f"><label class="q req" for="email">Email</label><input type="email" id="email">
+            <div class="err" id="e-email"></div>
+          </div>
+          <div class="f"><label class="q req" for="fid">CLSC Family ID</label><input type="text" id="fid">
+            <div class="err" id="e-fid"></div>
+          </div>
+          <div class="f"><label class="q req" for="fn">First Name</label><input type="text" id="fn">
+            <div class="err" id="e-fn"></div>
+          </div>
+          <div class="f"><label class="q req" for="ln">Last Name</label><input type="text" id="ln">
+            <div class="err" id="e-ln"></div>
+          </div>
+          <div class="f radio"><label class="q req">Do you hold a CLSC role?</label><label><input type="radio" name="staff" value="No"> No</label><label><input type="radio" name="staff" value="Teacher"> CLSC Teacher</label><label><input type="radio" name="staff" value="BOD"> BOD</label>
+            <div class="err" id="e-staff"></div>
+          </div>
+        </section>
+
+        <section class="pg card" id="p1">
+          <h2>Page 2 of 4 · Students</h2>
+          <div class="mut f">Tell us how many of your children attend CLSC and the grade each is in.</div>
+          <div class="f"><label class="q req" for="ns">Number of students</label><select id="ns">
+              <option value="">Choose</option>
+            </select>
+            <div class="err" id="e-ns"></div>
+          </div>
+          <div id="grades"></div>
+        </section>
+
+        <section class="pg card" id="p2">
+          <h2>Page 3 of 4 · Tickets &amp; bingo</h2>
+          <div class="sum" id="rules"></div>
+          <div class="row"><b>Adult · age 10+ · $25<br><span class="mut">Parents, relatives, guests</span></b>
+            <div class="step"><button type="button" class="sec" data-t="adult" data-d="-1">−</button><span id="adult">0</span><button type="button" class="sec" data-t="adult" data-d="1">+</button></div>
+          </div>
+          <div class="row"><b>Child · ages 4–9 · $15<br><span class="mut">Guest children</span></b>
+            <div class="step"><button type="button" class="sec" data-t="child" data-d="-1">−</button><span id="child">0</span><button type="button" class="sec" data-t="child" data-d="1">+</button></div>
+          </div>
+          <div class="row"><b>Age 3 and under · Free<br><span class="mut">Counted toward your additional tickets</span></b>
+            <div class="step"><button type="button" class="sec" data-t="tiny" data-d="-1">−</button><span id="tiny">0</span><button type="button" class="sec" data-t="tiny" data-d="1">+</button></div>
+          </div>
+          <div class="err" id="e-tix"></div>
+          <div class="sum" id="compbox" style="display:none"></div>
+          <h2 style="margin-top:18px">Bingo tickets</h2>
+          <div class="row"><b>3 games · $10</b>
+            <div class="step"><button type="button" class="sec" data-t="b1" data-d="-1">−</button><span id="b1">0</span><button type="button" class="sec" data-t="b1" data-d="1">+</button></div>
+          </div>
+          <div class="row"><b>3 sets of 3 games (9 games) · $25</b>
+            <div class="step"><button type="button" class="sec" data-t="b3" data-d="-1">−</button><span id="b3">0</span><button type="button" class="sec" data-t="b3" data-d="1">+</button></div>
+          </div>
+          <div class="sum" id="tot"></div>
+        </section>
+
+        <section class="pg card" id="p3">
+          <h2>Page 4 of 4 · Review &amp; submit</h2>
+          <div class="mut f">Preview your responses. Use Back to make changes.</div>
+          <div id="preview"></div>
+          <div class="err" id="e-sub"></div>
+        </section>
+
+        <section class="pg card" id="p4">
+          <h2>Response recorded</h2>
+          <p>Thank you! Your preview is shown below. An email has been sent with the same information and payment instructions. Tickets will be emailed as QR codes by January 25, 2027 if payment has been confirmed.</p>
+          <div id="final"></div>
+        </section>
+
+        <div class="btns" id="nav"><button type="button" class="sec" id="back">Back</button><button type="button" id="next">Next</button></div>
+      </form>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
